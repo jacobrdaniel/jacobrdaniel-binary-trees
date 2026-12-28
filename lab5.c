@@ -1,6 +1,6 @@
 /* lab5.c 
  * Jacob Reese Daniel
- * C61598222
+ *
  * jrdnl0
  * Lab5: Binary Search Trees
  * ECE 2230, Fall 2025
