@@ -260,7 +260,7 @@ void search_driver(int test_type)
     int range_num_ints;
     int size;
     int key;
-    int ipl, epl;
+    long ipl, epl;
     int suc_search, suc_trials, unsuc_search, unsuc_trials;
     tree_t *test_tree;
     data_t *dp;
@@ -351,7 +351,7 @@ void equilibriumDriver(void)
     int range_num_ints;
     int size;
     int key;
-    int ipl, epl;
+    long ipl, epl;
     int suc_search, suc_trials, unsuc_search, unsuc_trials;
     int keys_added, keys_removed;
     int *ip;
@@ -753,7 +753,7 @@ void jrdnl_CustomDriverOne(int levels)
     // stages of development, hence when I chose to address it with this driver.
     while (tree_size(TestTree) > 0)
     {
-        tree_remove(TestTree, TestTree->root->KeyVal);
+        free(tree_remove(TestTree, TestTree->root->KeyVal));
         tree_debug_validate(TestTree);
 
         if (Verbose)

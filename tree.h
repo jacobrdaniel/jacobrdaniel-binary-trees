@@ -90,7 +90,7 @@ int tree_size(tree_t * tree_ptr);
 int tree_stats (tree_t * tree_ptr);
 
 // Return tree's internal path length
-int tree_internal_path_len(tree_t * tree_ptr);
+long tree_internal_path_len(tree_t * tree_ptr);
 
 
 /* ==== TESTING FUNCTIONS ==== */

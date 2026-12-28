@@ -12,7 +12,7 @@
 
 int __IsLeaf(node_t * node_ptr);
 int __IsSubtree(node_t * node_ptr);
-int __PathlenRecusrive(node_t * node_ptr);
+long __PathlenRecusrive(node_t * node_ptr, int depth);
 node_t * __LocateNode(node_t * Root, tree_key_t Key, int * compcount);
 node_t * __RemoveWeakestLink(node_t * Node);
 node_t * __LocateLeftmostNode(node_t * node_ptr);
@@ -228,10 +228,10 @@ data_t * tree_search(tree_t * tree_ptr, tree_key_t Key)
 }
 
 
-int tree_internal_path_len(tree_t * tree_ptr)
+long tree_internal_path_len(tree_t * tree_ptr)
 {
     assert(tree_ptr != NULL);
-    return __PathlenRecusrive(tree_ptr->root);
+    return __PathlenRecusrive(tree_ptr->root, 0);
 }
 
 
@@ -350,16 +350,16 @@ node_t * __LocateLeftmostNode(node_t * ThePrince)
 }
 
 
-int __PathlenRecusrive(node_t * node_ptr)
+long __PathlenRecusrive(node_t * node_ptr, int depth)
 {
 
-    if (node_ptr == NULL || __IsLeaf(node_ptr))
+    if (node_ptr == NULL)
     {
         return 0;
     }
     else
     {
-        return (1 + __PathlenRecusrive(node_ptr->RightNode) + __PathlenRecusrive(node_ptr->LeftNode));
+        return (depth + __PathlenRecusrive(node_ptr->RightNode, depth + 1) + __PathlenRecusrive(node_ptr->LeftNode, depth + 1));
     }
     
 }
